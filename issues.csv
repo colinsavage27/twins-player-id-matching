@@ -1,0 +1,20 @@
+#,Player,MlbamId,Source,Issue,Resolution,Status
+1,Jogly Garcia / Jogly García,700347 / 805702,FG+BB,Two different players with same name and DOB; only accent separates them,"Paired by accent, middle name, hometown, weight (175 vs 202); confirmed on live BBRef pages",Resolved
+2,Ramón Tatis,123108,FG,FG DOB 5/2/1973 vs 1/5/1973 elsewhere (day and month swapped),Linked; same height/weight/hands; only Ramon Tatis born 1973,Resolved
+3,Felix Schlede,805252,FG,FG spells Schelde with NULL DOB,Linked; FG shows Sam Houston State 2025 = MLB API education; 78/230 match,Resolved
+4,Jake D'Altrui,816192,FG,FG drops apostrophe (DAltrui) and DOB NULL,Linked; only one in all files; 72/190 match,Resolved
+5,Jake D'Altrui,816192,BB,BBRef pro page daltru000jak not in provided file,Left blank per no-added-IDs rule,Resolved (blank)
+6,Kelsey Stewart-Hunter,842806,FG+BB,No row in either file; MLB API lists gender F,Left blank,Resolved (blank)
+7,Jancarlos Cintron,676857,BB,Provided ID is college-only duplicate page (Cintron-Torres) with NULL DOB,Linked; Nova Southeastern on both,Resolved
+8,Kevynn Arias,682257,BB,College-only duplicate page (Arias-Liriano) NULL DOB,Linked; Montreat on both,Resolved
+9,Alex De Leon,643278,BB,College-only duplicate page (DeLeon) NULL DOB,Linked; Kansas on both,Resolved
+10,Cody Hultink,800671,BB,College-only duplicate page misspelled Hultnik NULL DOB,Linked; Michigan on both,Resolved
+11,Bobby Fisher-Brown,624638,BB,College-only duplicate page as Bobby Brown NULL DOB,Linked; Arizona on both,Resolved
+12,Gavin Grutzmacher,840826,BB,BBRef misspelled Gruztmacher NULL DOB; college differs from MLB API,Linked; Utah Tech release confirms Concordia-Irvine 2023 .220 in 27 G,Resolved
+13,Name variants (12 BB / 7 FG),various,FG+BB,"Goes by middle name or nickname (CJ Abrams, Tommy Edman, B.J. Upton, Locke St. John, Nacho Alvarez Jr., etc.)",Linked on last name + exact DOB unique both sides,Resolved
+14,Juan Santos x2,642047 / 668526,FG+BB,Two Juan Santoses born exactly one year apart (8/30/1995 and 8/30/1996),Kept exact-DOB pairing; Fangraphs confirms sa738956=642047 and sa924730=668526; BBRef birthdates match,Resolved
+15,Blind-pass mismatches (3),823499 / 827167 / 828825,FG,Name-blind match paired each with a different player sharing DOB/height/hands,Name links correct; blind pass shows physical data alone is unsafe,Resolved (no change)
+16,Data quality: throwing hand conflicts,22 players,FG,MLBAM vs FG throws disagree (e.g. John Vander Wal L vs R),Report in PDF; does not affect matching,Finding
+17,Data quality: zero heights/weights,~170 players,FG,FG stores unknown height/weight as 0 (mostly NPB players),Report in PDF,Finding
+18,Data quality: literal NULL strings,all files,All,Missing values stored as text NULL,Treated as blank in script,Finding
+19,17 MLBAM names with trailing spaces,"666802, 670033, 670124, 670721, 672602, 672609, 672841, 674913, 678111, 682840, 683030, 683244, 684260, 800305, 826518, 828663, 667803",MLBAM,16 FirstName and 1 LastName (Martinez) end in a space; carried into output; 4 extra duplicate-name rows appear once trimmed,Trimmed in output; matching already used trimmed names,Resolved
