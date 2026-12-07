@@ -1,6 +1,6 @@
 #,Player,MlbamId,Source,Issue,Resolution,Status
 1,Jogly Garcia / Jogly García,700347 / 805702,FG+BB,Two different players with same name and DOB; only accent separates them,"Paired by accent, middle name, hometown, weight (175 vs 202); confirmed on live BBRef pages",Resolved
-2,Ramón Tatis,123108,FG,FG DOB 5/2/1973 vs 1/5/1973 elsewhere (day and month swapped),Linked; same height/weight/hands; only Ramon Tatis born 1973,Resolved
+2,Ramón Tatis,123108,FG,FG birthdate 5/2/1973 vs 1/5/1973 in MLBAM and BBRef,Linked; MLBAM and FG agree on height/weight/hands; only Ramon Tatis born 1973 in any file,Resolved
 3,Felix Schlede,805252,FG,FG spells Schelde with NULL DOB,Linked; FG shows Sam Houston State 2025 = MLB API education; 78/230 match,Resolved
 4,Jake D'Altrui,816192,FG,FG drops apostrophe (DAltrui) and DOB NULL,Linked; only one in all files; 72/190 match,Resolved
 5,Jake D'Altrui,816192,BB,BBRef pro page daltru000jak not in provided file,Left blank per no-added-IDs rule,Resolved (blank)
