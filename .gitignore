@@ -1,7 +1,5 @@
+.cache/
+__pycache__/
 MlbamPlayer.csv
 FangraphsPlayer.csv
 BBRefPlayer.csv
-3849571.csv
-audit_log.csv
-verification.csv
-__pycache__/

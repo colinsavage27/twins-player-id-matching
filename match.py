@@ -55,5 +55,19 @@ for col, src in (('PlayerIdFangraphs', f), ('PlayerIdBBref', b)):
     assert ids.is_unique and ids.isin(src.PlayerId).all(), col
 
 out.to_csv('3849571.csv', index=False, encoding='utf-8-sig', lineterminator='\n')
-out.assign(FG_how=m.PlayerId.map(lambda i: fg.get(i, ('', 'unmatched'))[1]),
-           BB_how=m.PlayerId.map(lambda i: bb.get(i, ('', 'unmatched'))[1])).to_csv('audit_log.csv', index=False)
+audit = out.assign(FG_how=m.PlayerId.map(lambda i: fg.get(i, ('', 'unmatched'))[1]),
+                   BB_how=m.PlayerId.map(lambda i: bb.get(i, ('', 'unmatched'))[1]))
+audit.to_csv('audit_log.csv', index=False)
+
+# Links made with the first name ignored, for human review
+audit[(audit.FG_how == 'last+DOB, goes by other name') | (audit.BB_how == 'last+DOB, goes by other name')
+      ].to_csv('tier3_links.csv', index=False)
+
+# Source rows left unmatched; flag any sharing a birthdate and surname stem with an MLBAM player
+left = []
+for name, src, col in (('Fangraphs', f, 'PlayerIdFangraphs'), ('BBRef', b, 'PlayerIdBBref')):
+    for _, r in src[~src.PlayerId.isin(out[col])].iterrows():
+        hit = m[(m.dob == r.dob) & (m.ln.str[:3] == r.ln[:3])].PlayerId if r.dob else []
+        left.append((name, r.PlayerId, r.FirstName, r.LastName, r.dob, ' '.join(hit)))
+pd.DataFrame(left, columns=['Source', 'PlayerId', 'FirstName', 'LastName', 'Birthdate', 'PossibleMlbamMatch']
+             ).to_csv('unmatched_sources.csv', index=False)

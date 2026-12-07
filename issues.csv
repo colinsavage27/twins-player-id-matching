@@ -2,8 +2,8 @@
 1,Jogly Garcia / Jogly García,700347 / 805702,FG+BB,Two different players with same name and DOB; only accent separates them,"Paired by accent, middle name, hometown, weight (175 vs 202); confirmed on live BBRef pages",Resolved
 2,Ramón Tatis,123108,FG,FG birthdate 5/2/1973 vs 1/5/1973 in MLBAM and BBRef,Linked; MLBAM and FG agree on height/weight/hands; only Ramon Tatis born 1973 in any file,Resolved
 3,Felix Schlede,805252,FG,FG spells Schelde with NULL DOB,Linked; FG shows Sam Houston State 2025 = MLB API education; 78/230 match,Resolved
-4,Jake D'Altrui,816192,FG,FG drops apostrophe (DAltrui) and DOB NULL,Linked; only one in all files; 72/190 match,Resolved
-5,Jake D'Altrui,816192,BB,BBRef pro page daltru000jak not in provided file,Left blank per no-added-IDs rule,Resolved (blank)
+4,Jake D'Altrui,816192,FG,FG drops apostrophe (DAltrui) and DOB NULL,Linked; the only D'Altrui in the MLBAM and FG files; 72/190 match,Resolved
+5,Jake D'Altrui,816192,BB,His BBRef page daltru000jak is not in the provided file,Left blank per provided-IDs rule,Resolved (blank)
 6,Kelsey Stewart-Hunter,842806,FG+BB,No row in either file; MLB API lists gender F,Left blank,Resolved (blank)
 7,Jancarlos Cintron,676857,BB,Provided ID is college-only duplicate page (Cintron-Torres) with NULL DOB,Linked; Nova Southeastern on both,Resolved
 8,Kevynn Arias,682257,BB,College-only duplicate page (Arias-Liriano) NULL DOB,Linked; Montreat on both,Resolved
@@ -14,7 +14,11 @@
 13,Name variants (12 BB / 7 FG),various,FG+BB,"Goes by middle name or nickname (CJ Abrams, Tommy Edman, B.J. Upton, Locke St. John, Nacho Alvarez Jr., etc.)",Linked on last name + exact DOB unique both sides,Resolved
 14,Juan Santos x2,642047 / 668526,FG+BB,Two Juan Santoses born exactly one year apart (8/30/1995 and 8/30/1996),Kept exact-DOB pairing; Fangraphs confirms sa738956=642047 and sa924730=668526; BBRef birthdates match,Resolved
 15,Blind-pass mismatches (3),823499 / 827167 / 828825,FG,Name-blind match paired each with a different player sharing DOB/height/hands,Name links correct; blind pass shows physical data alone is unsafe,Resolved (no change)
-16,Data quality: throwing hand conflicts,22 players,FG,MLBAM vs FG throws disagree (e.g. John Vander Wal L vs R),Report in PDF; does not affect matching,Finding
-17,Data quality: zero heights/weights,~170 players,FG,FG stores unknown height/weight as 0 (mostly NPB players),Report in PDF,Finding
+16,Data quality: throwing hand conflicts,15 players,FG,"Matched MLBAM-FG pairs where the throwing hand differs after normalizing notation (Switch/Either/S/B all = switch; case ignored), e.g. John Vander Wal L vs R. 22 raw string differences, 7 of them notation only",Does not affect matching,Reported in PDF
+17,Data quality: zero heights/weights,290 FG rows,FG,FG rows with Height or Weight = 0 (194 height; 290 weight); 287 of them are on matched links; mostly NPB and amateur profiles,Ignored in physical checks,Reported in PDF
 18,Data quality: literal NULL strings,all files,All,Missing values stored as text NULL,Treated as blank in script,Finding
 19,17 MLBAM names with trailing spaces,"666802, 670033, 670124, 670721, 672602, 672609, 672841, 674913, 678111, 682840, 683030, 683244, 684260, 800305, 826518, 828663, 667803",MLBAM,16 FirstName and 1 LastName (Martinez) end in a space; carried into output; 4 extra duplicate-name rows appear once trimmed,Trimmed in output; matching already used trimmed names,Resolved
+20,Beau Vaughan,459409,BB,"Same person has two BBRef pages; Chadwick prefers vaugha002wil, which is not in the provided file. Provided file holds vaugha003wil (same birthdate 6/4/1981, Phoenix, bats both)",Linked to vaugha003wil per provided-IDs rule,Resolved
+21,Abel Gonzales,608772,BB,"Same person has two BBRef pages; Chadwick prefers gonzal003abe (spelled Gonzalez), which is not in the provided file. Provided gonzal002abe matches his draft record (Rice, Royals 2011)",Linked to gonzal002abe per provided-IDs rule,Resolved
+22,Dian Toscano / Kyle Lovelace,661281 / 679718,FG,"Chadwick gives FG IDs 17199 and 5019104, which are not in the provided file",FanGraphs' own API confirms sa861014 = 661281 and sa3017213 = 679718; linked,Resolved
+23,Unmatched source rows (18),see unmatched_sources.csv,FG+BB,"11 FG (6 early-era players with no MLBAM row, 5 recent FG players) and 7 BBRef namesakes (3 Josh Smith, 2 Justin Williams, 2 Jacob Young)",None belongs to an MLBAM player; 0 flagged by the birthdate + surname scan,Resolved (excluded)
